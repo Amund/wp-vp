@@ -5,7 +5,7 @@
  * Plugin URI:        https://github.com/Amund/wp-vp
  * Description:       Base plugin to enhance WordPress templating system and cache.
  * Requires at least: 6.1
- * Requires PHP:      8.1
+ * Requires PHP:      8.0
  * Author:            Dimitri Avenel
  * License:           MIT
  */
