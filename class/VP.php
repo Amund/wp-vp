@@ -173,7 +173,9 @@ class vp
         if ($json === false) {
             return null;
         }
-        return $prefix . '-' . hash('xxh128', $json);
+        // xxh128 n'existe qu'à partir de PHP 8.1 : md5 en repli (PHP 8.0)
+        $algo = in_array('xxh128', hash_algos(), true) ? 'xxh128' : 'md5';
+        return $prefix . '-' . hash($algo, $json);
     }
 
     /**
