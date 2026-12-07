@@ -17,12 +17,12 @@ class vp
         $name = null;
         if ($cache !== false && !static::cache_bypass()) {
             // generate cache name
-            $context = [
+            // array_merge et non [...$args] : les clés texte ne se dépaquettent qu'à partir de PHP 8.1
+            $context = array_merge([
                 'part' => $part,
                 'lang' => defined('LANG') ? constant('LANG') : '',
                 'post_id' => get_the_ID() ?? '',
-                ...$args
-            ];
+            ], $args);
             ksort($context);
             $name = static::cache_name('part', $context);
 
@@ -91,12 +91,13 @@ class vp
     static function menu(string $menu_location, array $context = []): string
     {
         // generate cache name
-        $context = [
+        // array_merge et non [...$context] : les clés texte ne se dépaquettent qu'à partir de PHP 8.1
+        $context = array_merge([
             'container' => false,
             'items_wrap' => '<ul class="%2$s" id="%1$s" tabindex="0">%3$s</ul>',
-            ...$context,
+        ], $context, [
             'theme_location' => $menu_location
-        ];
+        ]);
         ksort($context);
 
         // the rendered menu depends on the current page (current-menu-* classes, aria-current)
